@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos — Débora Santon</title>
+    <link rel="stylesheet" href="css/projetos.css">
+</head>
+<body>
+
+    <div class="container-pagina">
+
+        <!-- Menu de navegação padronizado (sem Habilidades) -->
+        <header class="navbar">
+            <div class="logo">Débora <span>Santon.</span></div>
+            <nav class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="projetos.html" class="ativo">Projetos</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+        </header>
+
+        <!-- Banner de apresentação -->
+        <section class="banner-projetos">
+            <span class="tag-botanica">Portfólio Acadêmico</span>
+            <h1>Meus <span>Projetos.</span></h1>
+            <p>
+                Confira os principais trabalhos, exercícios práticos e páginas web desenvolvidas durante o curso de Desenvolvimento de Sistemas no SENAI.
+            </p>
+        </section>
+
+        <!-- Seção principal com os cards em Bento Grid -->
+        <section class="secao-projetos">
+            <h2>Trabalhos Desenvolvidos</h2>
+            
+            <!-- Requisito da rubrica: CSS Columns -->
+            <div class="texto-colunas">
+                <p>
+                    Cada projeto abaixo representa uma etapa importante no meu aprendizado de estruturação semântica com HTML5 e estilização avançada com CSS3 nas aulas de LIMA.
+                </p>
+                <p>
+                    Apliquei conceitos de Flexbox, responsividade para celulares e identidade visual orgânica para criar interfaces organizadas e agradáveis de navegar.
+                </p>
+            </div>
+
+            <!-- Grade com os 3 bloquinhos coloridos (Rosa, Creme e Verde) -->
+            <div class="grade-projetos">
+                
+                <!-- Bloco 1: Rosa suave -->
+                <div class="bloco-projeto bloco-rosa">
+                    <div>
+                        <span class="badge-tech">HTML5 • CSS3 • Flexbox</span>
+                        <h3>Portfólio Pessoal Web</h3>
+                        <p>Projeto integrador principal desenvolvido no 2º semestre. Um espaço digital com estética botânica para apresentar minha trajetória e trabalhos.</p>
+                    </div>
+                    <a href="index.html" class="btn-projeto">Ver Página Inicial</a>
+                </div>
+
+                <!-- Bloco 2: Creme -->
+                <div class="bloco-projeto bloco-creme">
+                    <div>
+                        <span class="badge-tech">CSS Columns • Print • Animação</span>
+                        <h3>Página de Contato Interativa</h3>
+                        <p>Desenvolvimento dos canais de comunicação em blocos coloridos, com animações suaves, gradientes e suporte completo para impressão em PDF.</p>
+                    </div>
+                    <a href="contato.html" class="btn-projeto">Acessar Contato</a>
+                </div>
+
+                <!-- Bloco 3: Verde sálvia -->
+                <div class="bloco-projeto bloco-verde">
+                    <div>
+                        <span class="badge-tech">Git • GitHub • Responsivo</span>
+                        <h3>Repositórios e Exercícios</h3>
+                        <p>Coleção de atividades práticas de lógica, layouts responsivos e versionamento de código desenvolvidos ao longo das unidades curriculares.</p>
+                    </div>
+                    <a href="https://github.com" target="_blank" class="btn-projeto">Explorar no GitHub</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Faixa com Border Image e botão de impressão (Requisitos da rubrica) -->
+        <section class="faixa-destaque">
+            <p>Em constante evolução e aprendizado no desenvolvimento front-end!</p>
+
+
+            <button class="btn-imprimir" onclick="window.print()">Salvar / Imprimir Projetos</button>
+        </section>
+
+      
+        <footer class="rodape">
+            <a href="contato.html">Entrar em Contato</a>
+
+            <a href="index.html" class="logo">Débora<span>.</span></a>
+        </footer>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

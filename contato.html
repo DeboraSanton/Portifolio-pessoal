@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato — Débora Santon</title>
+    <!-- Puxando o CSS exclusivo da página de contato -->
+    <link rel="stylesheet" href="css/contato.css">
+</head>
+<body>
+
+    <div class="container-pagina">
+
+        <!-- Menu superior -->
+        <header class="navbar">
+            <div class="logo">Débora <span>Santon.</span></div>
+            <nav class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="projetos.html">Projetos</a>
+                <a href="contato.html" class="ativo">Contato</a>
+            </nav>
+        </header>
+
+        <!-- Banner inspirado na estética botânica das suas referências -->
+        <section class="banner-contato">
+            <span class="tag-botanica">Vamos conversar</span>
+            <h1>Entre em <span>Contato.</span></h1>
+        </section>
+
+        <!-- Seção principal com os bloquinhos coloridos (estilo Bento Grid das suas imagens) -->
+        <section class="secao-canais">
+            <h2>Canais de Comunicação</h2>
+            
+            <!-- Requisito da Rubrica: CSS Columns -->
+            <div class="texto-colunas">
+                <p>
+                    Como estudante do segundo semestre de Desenvolvimento de Sistemas no SENAI, estou sempre aberta a novos aprendizados, feedbacks e parcerias em projetos escolares.
+                </p>
+                <p>
+                    Você pode me mandar um e-mail direto ou acompanhar meus códigos e projetos publicados no meu perfil do GitHub.
+                </p>
+            </div>
+
+            <!-- Grid com 3 bloquinhos coloridos (Rosa, Creme e Verde) igual ao modelo -->
+            <div class="grade-contatos">
+                
+                <!-- Bloco 1: Rosa suave -->
+                <div class="bloco-contato bloco-rosa">
+                    <div>
+                        <div class="icone-circulo">@</div>
+                        <h3>E-mail</h3>
+                        <p>Para dúvidas, mensagens ou assuntos acadêmicos: <strong>debora.santon@gmail.com</strong></p>
+                    </div>
+                    <a href="mailto:debora.santon@gmail.com" class="btn-contato">Mandar E-mail</a>
+                </div>
+
+                <!-- Bloco 2: Creme com borda -->
+                <div class="bloco-contato bloco-creme">
+                    <div>
+                        <div class="icone-circulo">git</div>
+                        <h3>GitHub</h3>
+                        <p>Confira os códigos fonte dos meus sites, exercícios e projetos das aulas de LIMA.</p>
+                    </div>
+                    <a href="https://github.com/DeboraSanton" target="_blank" class="btn-contato">Ver GitHub</a>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Faixa especial com Border Image (requisito da rubrica) e botão de PDF -->
+        <section class="faixa-rodape-contato">
+            <p>Aberta para trocar experiências e colaborar em projetos em 2026!</p>
+            <button class="btn-imprimir" onclick="window.print()">Salvar / Imprimir Página</button>
+        </section>
+
+    <!-- Rodapé da página -->
+<footer class="rodape">
+
+    <!-- Logo que volta para a página inicial -->
+    <a href="index.html" class="logo">
+        Débora<span>.</span>
+    </a>
+
+    <!-- Direitos autorais -->
+    <span>
+        &copy; 2026 - PORTFÓLIO PESSOAL
+    </span>
+
+</footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

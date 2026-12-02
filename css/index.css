@@ -1,0 +1,1489 @@
+
+/* ==========================================
+   1. PALETA DE CORES E CONFIGURAÇÕES
+========================================== */
+
+:root {
+    /* Cores principais */
+    --azul-celeste: #A9D8E8;
+    --azul-medio: #79B6CA;
+    --azul-marinho: #36576A;
+
+    /* Tons quentes */
+    --laranja-pessego: #E8A477;
+    --laranja-claro: #F3C5A5;
+    --amarelo-solar: #F5D978;
+
+    /* Cores complementares */
+    --creme: #F6F0E4;
+    --branco: #FFFCF6;
+    --verde-oliva: #687B52;
+    --verde-claro: #DCE5B9;
+    --rosa-suave: #EFB7B4;
+
+    /* Tipografia */
+    --fonte-corpo: 'DM Sans', sans-serif;
+    --fonte-titulo: 'Playfair Display', serif;
+    --fonte-mao: 'Caveat', cursive;
+
+    /* Sombras */
+    --sombra-azul: 0 10px 25px rgba(54, 87, 106, 0.10);
+    --sombra-papel: 9px 10px 0 rgba(169, 216, 232, 0.35);
+}
+
+
+/* ==========================================
+   2. RESET E ESTILOS GERAIS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-corpo);
+    background-color: var(--creme);
+    color: var(--azul-marinho);
+    overflow-x: hidden;
+
+    /* Textura delicada de papel */
+    background-image:
+        radial-gradient(
+            rgba(54, 87, 106, 0.055) 1px,
+            transparent 1px
+        );
+
+    background-size: 19px 19px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   3. CABEÇALHO
+========================================== */
+
+.cabecalho {
+    background-color: var(--branco);
+    padding: 16px 0;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    border-bottom: 2px dashed var(--azul-celeste);
+
+    box-shadow:
+        0 5px 18px rgba(54, 87, 106, 0.06);
+}
+
+.navegacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    font-weight: 700;
+
+    color: var(--azul-marinho);
+}
+
+.logo-selo {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--amarelo-solar);
+    color: var(--verde-oliva);
+
+    font-size: 23px;
+
+    box-shadow:
+        0 4px 12px rgba(245, 217, 120, 0.35);
+}
+
+.menu-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-links a {
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 10px 18px;
+    border-radius: 30px;
+
+    transition: 0.3s ease;
+}
+
+.menu-links a:hover,
+.menu-links a.ativo {
+    background-color: var(--azul-celeste);
+    color: var(--azul-marinho);
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   4. ELEMENTOS DE SCRAPBOOK
+========================================== */
+
+.fita-adesiva {
+    position: absolute;
+
+    top: -13px;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(-3deg);
+
+    width: 112px;
+    height: 27px;
+
+    z-index: 10;
+
+    box-shadow:
+        0 3px 7px rgba(54, 87, 106, 0.12);
+
+    clip-path: polygon(
+        0 8%, 6% 0, 12% 8%, 18% 0,
+        24% 8%, 30% 0, 36% 8%, 42% 0,
+        48% 8%, 54% 0, 60% 8%, 66% 0,
+        72% 8%, 78% 0, 84% 8%, 90% 0,
+        96% 8%, 100% 0,
+        100% 92%, 94% 100%, 88% 92%,
+        82% 100%, 76% 92%, 70% 100%,
+        64% 92%, 58% 100%, 52% 92%,
+        46% 100%, 40% 92%, 34% 100%,
+        28% 92%, 22% 100%, 16% 92%,
+        10% 100%, 4% 92%, 0 100%
+    );
+}
+
+.fita-azul-listrada {
+    background-color: var(--azul-celeste);
+
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            rgba(121, 182, 202, 0.65) 0px,
+            rgba(121, 182, 202, 0.65) 7px,
+            rgba(255, 252, 246, 0.8) 7px,
+            rgba(255, 252, 246, 0.8) 14px
+        );
+}
+
+.fita-sol {
+    background-color: var(--amarelo-solar);
+
+    background-image:
+        radial-gradient(
+            rgba(255, 252, 246, 0.9) 2px,
+            transparent 2.5px
+        );
+
+    background-size: 10px 10px;
+
+    transform: translateX(-50%) rotate(2deg);
+}
+
+.fita-rosa {
+    background-color: var(--rosa-suave);
+    opacity: 0.9;
+}
+
+.etiqueta-sol {
+    display: inline-block;
+
+    padding: 7px 14px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde-oliva);
+
+    border: 1px dashed var(--verde-oliva);
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.recorte-jornal {
+    display: table;
+
+    padding: 7px 12px;
+    margin-bottom: 18px;
+
+    background-color: #F0E2CD;
+    color: var(--verde-oliva);
+
+    border: 1px dashed #C5A98D;
+
+    font-family: var(--fonte-titulo);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+
+    transform: rotate(-2deg);
+}
+
+.selo-decorativo {
+    position: absolute;
+
+    right: 24px;
+    bottom: 18px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 11px;
+    font-weight: 700;
+
+    color: var(--laranja-pessego);
+
+    border: 1px dashed var(--laranja-pessego);
+    padding: 7px 9px;
+
+    transform: rotate(-8deg);
+}
+
+
+/* ==========================================
+   5. BOTÕES
+========================================== */
+
+.btn-verao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 25px;
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.btn-laranja {
+    background-color: var(--laranja-pessego);
+    color: #593F32;
+
+    box-shadow:
+        0 6px 15px rgba(232, 164, 119, 0.25);
+}
+
+.btn-laranja:hover {
+    background-color: var(--laranja-claro);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 20px rgba(232, 164, 119, 0.35);
+}
+
+.btn-azul {
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+
+    box-shadow:
+        0 6px 15px rgba(54, 87, 106, 0.18);
+}
+
+.btn-azul:hover {
+    background-color: var(--azul-medio);
+    color: var(--azul-marinho);
+
+    transform: translateY(-4px);
+}
+
+
+/* ==========================================
+   6. APRESENTAÇÃO PRINCIPAL
+========================================== */
+
+.hero-verao {
+    padding: 85px 0 100px;
+}
+
+.hero-grid {
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 65px;
+}
+
+.bloco-editorial {
+    position: relative;
+
+    background-color: var(--branco);
+
+    padding: 48px 42px 55px;
+
+    border-radius: 28px;
+
+    border: 2px solid var(--azul-celeste);
+
+    box-shadow: var(--sombra-papel);
+
+    transform: rotate(-1deg);
+
+    transition: 0.35s ease;
+}
+
+.bloco-editorial:hover {
+    transform: rotate(0deg) translateY(-3px);
+}
+
+.bloco-editorial h1 {
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(34px, 4vw, 49px);
+
+    line-height: 1.2;
+
+    margin: 23px 0 20px;
+
+    color: var(--azul-marinho);
+}
+
+.bloco-editorial h1 span {
+    display: inline-block;
+
+    color: var(--laranja-pessego);
+
+    font-style: italic;
+}
+
+.texto-apresentacao {
+    font-size: 14px;
+    line-height: 1.9;
+
+    color: #607786;
+
+    margin-bottom: 27px;
+}
+
+.grupo-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.assinatura-mao {
+    margin-top: 27px;
+
+    font-family: var(--fonte-mao);
+    font-size: 25px;
+
+    color: var(--verde-oliva);
+}
+
+
+/* ==========================================
+   7. MURAL E CARTÃO POSTAL
+========================================== */
+
+.mural-direito {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 480px;
+}
+
+.cartao-postal-mar {
+    position: relative;
+
+    width: 100%;
+    max-width: 390px;
+
+    padding: 17px;
+
+    background-color: var(--laranja-claro);
+
+    border: 3px solid var(--laranja-pessego);
+    border-radius: 25px;
+
+    box-shadow:
+        13px 14px 0 rgba(232, 164, 119, 0.23);
+
+    transform: rotate(2deg);
+
+    transition: 0.35s ease;
+}
+
+.cartao-postal-mar:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.interior-postal {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 24px 21px;
+
+    background-color: var(--branco);
+
+    border: 1.5px dashed var(--azul-medio);
+    border-radius: 18px;
+}
+
+.topo-postal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px dashed var(--azul-celeste);
+}
+
+.titulo-cursivo {
+    font-family: var(--fonte-mao);
+    font-size: 32px;
+
+    color: var(--verde-oliva);
+}
+
+.selo-correio {
+    padding: 7px 10px;
+
+    border: 2px dotted var(--laranja-pessego);
+
+    color: var(--laranja-pessego);
+
+    font-family: var(--fonte-titulo);
+    font-size: 12px;
+    font-weight: 700;
+
+    transform: rotate(5deg);
+}
+
+
+/* Ilustração de paisagem dentro do postal */
+
+.foto-postal {
+    padding: 7px;
+
+    background-color: var(--creme);
+
+    border: 1px solid #E9DDCB;
+
+    transform: rotate(-1deg);
+}
+
+.paisagem-postal {
+    position: relative;
+
+    min-height: 115px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #B8DFEA 0%,
+            #D9EBE6 58%,
+            #E8C89E 59%,
+            #E8C89E 100%
+        );
+}
+
+.sol-ilustrado {
+    position: absolute;
+
+    top: 12px;
+    right: 32px;
+
+    color: var(--amarelo-solar);
+    font-size: 43px;
+}
+
+.onda-ilustrada {
+    position: absolute;
+
+    bottom: 23px;
+
+    color: var(--azul-medio);
+    font-size: 42px;
+
+    letter-spacing: 5px;
+}
+
+.frase-postal {
+    position: relative;
+    z-index: 2;
+
+    margin-bottom: 7px;
+
+    font-family: var(--fonte-mao);
+    font-size: 19px;
+
+    color: var(--azul-marinho);
+}
+
+.linha-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid rgba(54, 87, 106, 0.10);
+}
+
+.linha-info small {
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+    color: var(--azul-medio);
+}
+
+.linha-info strong {
+    font-family: var(--fonte-titulo);
+    font-size: 15px;
+
+    color: var(--azul-marinho);
+}
+
+.rodape-postal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.carimbo-postal {
+    display: inline-block;
+
+    padding: 6px 11px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde-oliva);
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.assinatura-postal {
+    font-family: var(--fonte-mao);
+    font-size: 18px;
+    color: var(--laranja-pessego);
+}
+
+
+/* ==========================================
+   8. ADESIVOS PNG
+========================================== */
+
+.adesivo {
+    position: absolute;
+
+    z-index: 20;
+
+    height: auto;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 5px 7px rgba(54, 87, 106, 0.16));
+
+    transition: transform 0.3s ease;
+}
+
+.adesivo-sol {
+    top: 5px;
+    left: -15px;
+
+    width: 85px;
+
+    transform: rotate(-12deg);
+}
+
+.adesivo-concha {
+    top: 5px;
+    right: -15px;
+
+    width: 75px;
+
+    transform: rotate(15deg);
+}
+
+.adesivo-hibisco {
+    bottom: 8px;
+    left: -30px;
+
+    width: 95px;
+
+    transform: rotate(-15deg);
+}
+
+.adesivo-estrela {
+    bottom: 5px;
+    right: -15px;
+
+    width: 72px;
+
+    transform: rotate(12deg);
+}
+
+.adesivo-tartaruga {
+    bottom: 43%;
+    right: -45px;
+
+    width: 78px;
+
+    transform: rotate(12deg);
+}
+
+
+/* SELO DECORATIVO */
+
+.selo-mar {
+    position: absolute;
+
+    top: -45px;
+    right: 55px;
+
+    width: 78px;
+    height: 88px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 3px;
+
+    background-color: var(--rosa-suave);
+
+    border: 3px dotted var(--branco);
+
+    outline: 1px dashed var(--rosa-suave);
+
+    color: var(--azul-marinho);
+
+    transform: rotate(9deg);
+
+    box-shadow: var(--sombra-azul);
+}
+
+.selo-mar span {
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.selo-mar strong {
+    font-family: var(--fonte-titulo);
+    font-size: 24px;
+}
+
+.selo-mar small {
+    font-size: 6px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   9. ONDAS DIVISÓRIAS
+========================================== */
+
+.onda-topo {
+    height: 30px;
+
+    background-color: var(--azul-celeste);
+
+    clip-path: polygon(
+        0 50%, 10% 20%, 20% 55%,
+        30% 20%, 40% 55%, 50% 20%,
+        60% 55%, 70% 20%, 80% 55%,
+        90% 20%, 100% 50%,
+        100% 100%, 0 100%
+    );
+}
+
+.onda-base {
+    height: 30px;
+
+    background-color: var(--azul-celeste);
+
+    clip-path: polygon(
+        0 0, 100% 0,
+        100% 50%, 90% 80%,
+        80% 45%, 70% 80%,
+        60% 45%, 50% 80%,
+        40% 45%, 30% 80%,
+        20% 45%, 10% 80%,
+        0 50%
+    );
+}
+
+
+/* ==========================================
+   10. SEÇÃO DE PROJETOS
+========================================== */
+
+.secao-projetos-verao {
+    padding: 75px 0 85px;
+
+    background-color: var(--azul-celeste);
+}
+
+.cabecalho-secao {
+    position: relative;
+
+    max-width: 650px;
+
+    margin: 0 auto 60px;
+
+    padding: 32px;
+
+    text-align: center;
+
+    background-color: var(--branco);
+
+    border: 2px dashed var(--azul-medio);
+    border-radius: 27px;
+
+    box-shadow:
+        9px 10px 0 rgba(54, 87, 106, 0.09);
+}
+
+.cabecalho-secao h2 {
+    margin: 13px 0 10px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 36px;
+
+    color: var(--azul-marinho);
+}
+
+.cabecalho-secao p {
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #607786;
+}
+
+.detalhe-cursivo {
+    display: block;
+
+    margin-top: 13px;
+
+    font-family: var(--fonte-mao);
+    font-size: 22px;
+
+    color: var(--laranja-pessego);
+}
+
+
+/* GRADE DOS CARDS */
+
+.grade-projetos {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 35px;
+}
+
+.card-verao {
+    position: relative;
+
+    overflow: visible;
+
+    background-color: var(--branco);
+
+    border: 2px solid var(--branco);
+    border-radius: 25px;
+
+    box-shadow:
+        9px 11px 0 rgba(54, 87, 106, 0.12);
+
+    transition: 0.35s ease;
+}
+
+.card-1 {
+    transform: rotate(-1.5deg);
+}
+
+.card-2 {
+    transform: rotate(1.2deg);
+}
+
+.card-3 {
+    transform: rotate(-1deg);
+}
+
+.card-verao:hover {
+    transform: translateY(-9px) rotate(0deg);
+
+    box-shadow:
+        12px 16px 0 rgba(232, 164, 119, 0.28);
+}
+
+
+/* PARTE COLORIDA DOS CARDS */
+
+.topo-card {
+    position: relative;
+
+    height: 160px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 23px 23px 0 0;
+}
+
+.fundo-mistral {
+    background-color: #CDE8EB;
+}
+
+.fundo-zephir {
+    background-color: #F3D8B9;
+}
+
+.fundo-solara {
+    background-color: #E3E8C9;
+}
+
+.icone-card {
+    font-size: 54px;
+
+    transition: 0.3s ease;
+}
+
+.card-verao:hover .icone-card {
+    transform: scale(1.15) rotate(8deg);
+}
+
+.numero-selo {
+    position: absolute;
+
+    bottom: 12px;
+    right: 14px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--branco);
+
+    border: 2px dashed var(--laranja-pessego);
+    border-radius: 50%;
+
+    font-family: var(--fonte-titulo);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.texto-decorativo {
+    position: absolute;
+
+    top: 12px;
+    left: 15px;
+
+    font-family: var(--fonte-mao);
+    font-size: 19px;
+
+    color: var(--azul-marinho);
+
+    transform: rotate(-8deg);
+}
+
+
+/* TEXTO DOS CARDS */
+
+.corpo-card {
+    padding: 25px;
+}
+
+.tag-card {
+    display: inline-block;
+
+    padding: 5px 11px;
+
+    background-color: var(--creme);
+    color: var(--verde-oliva);
+
+    border-radius: 15px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.corpo-card h3 {
+    margin: 14px 0 10px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+
+    color: var(--azul-marinho);
+}
+
+.corpo-card p {
+    min-height: 95px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    color: #607786;
+}
+
+.link-card {
+    display: inline-block;
+
+    padding: 9px 16px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde-oliva);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.link-card:hover {
+    background-color: var(--laranja-pessego);
+    color: #593F32;
+
+    transform: translateX(4px);
+}
+
+.centro-botao {
+    text-align: center;
+    margin-top: 55px;
+}
+
+
+/* ==========================================
+   11. SEÇÃO SOBRE MIM
+========================================== */
+
+.secao-sobre-verao {
+    padding: 95px 0;
+}
+
+.sobre-grid {
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+
+    gap: 55px;
+}
+
+.bloco-sobre-texto {
+    padding: 40px;
+
+    background-color: var(--branco);
+
+    border: 2px solid var(--amarelo-solar);
+    border-radius: 28px;
+
+    box-shadow:
+        10px 11px 0 rgba(245, 217, 120, 0.22);
+}
+
+.bloco-sobre-texto h2 {
+    margin: 18px 0;
+
+    font-family: var(--fonte-titulo);
+    font-size: 34px;
+    line-height: 1.25;
+
+    color: var(--azul-marinho);
+}
+
+.bloco-sobre-texto p {
+    font-size: 14px;
+    line-height: 1.9;
+
+    color: #607786;
+}
+
+.botao-sobre {
+    margin-top: 25px;
+}
+
+
+/* CARTÃO DE CITAÇÃO */
+
+.bloco-citacao-mar {
+    position: relative;
+
+    padding: 50px 35px 35px;
+
+    background-color: var(--verde-claro);
+
+    border: 2px dashed var(--verde-oliva);
+    border-radius: 28px;
+
+    text-align: center;
+
+    box-shadow:
+        10px 12px 0 rgba(104, 123, 82, 0.13);
+
+    transform: rotate(2deg);
+
+    transition: 0.3s ease;
+}
+
+.bloco-citacao-mar:hover {
+    transform: rotate(0deg);
+}
+
+.aspas {
+    display: block;
+
+    font-family: var(--fonte-titulo);
+    font-size: 75px;
+    line-height: 0.8;
+
+    color: var(--laranja-pessego);
+}
+
+.bloco-citacao-mar .titulo-cursivo {
+    display: block;
+
+    font-size: 35px;
+    line-height: 1.1;
+}
+
+.bloco-citacao-mar p {
+    margin: 18px 0 22px;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--azul-marinho);
+}
+
+.estrelinha-citacao {
+    position: absolute;
+
+    right: 20px;
+    bottom: 15px;
+
+    font-size: 25px;
+
+    color: var(--laranja-pessego);
+}
+
+
+/* ==========================================
+   12. RODAPÉ
+========================================== */
+
+.rodape-verao {
+    padding-top: 65px;
+
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+
+    border-top: 4px dashed var(--amarelo-solar);
+
+    border-radius: 35px 35px 0 0;
+}
+
+.rodape-grid {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 1fr;
+
+    gap: 45px;
+
+    padding-bottom: 45px;
+}
+
+.logo-rodape {
+    color: var(--branco);
+}
+
+.logo-rodape .logo-selo {
+    background-color: var(--amarelo-solar);
+    color: var(--azul-marinho);
+}
+
+.desc-rodape {
+    max-width: 310px;
+
+    margin-top: 17px;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    opacity: 0.85;
+}
+
+.frase-rodape {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    font-family: var(--fonte-mao);
+    font-size: 23px;
+
+    color: var(--amarelo-solar);
+}
+
+.coluna-rodape {
+    display: flex;
+    flex-direction: column;
+
+    gap: 11px;
+}
+
+.coluna-rodape h3 {
+    margin-bottom: 8px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+
+    color: var(--amarelo-solar);
+}
+
+.coluna-rodape a,
+.coluna-rodape p {
+    font-size: 13px;
+    line-height: 1.7;
+
+    opacity: 0.88;
+
+    transition: 0.3s ease;
+}
+
+.coluna-rodape a:hover {
+    color: var(--amarelo-solar);
+    transform: translateX(5px);
+}
+
+.barra-final {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 22px 5%;
+
+    border-top: 1px dashed rgba(255, 252, 246, 0.25);
+
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   13. RESPONSIVIDADE - TABLETS
+========================================== */
+
+@media (max-width: 950px) {
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 65px;
+    }
+
+    .bloco-editorial {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .mural-direito {
+        max-width: 550px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .grade-projetos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bloco-sobre-texto,
+    .bloco-citacao-mar {
+        max-width: 700px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .rodape-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rodape-apresentacao {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* ==========================================
+   14. RESPONSIVIDADE - CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        padding: 14px 0;
+    }
+
+    .navegacao {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-links {
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 5px;
+    }
+
+    .menu-links a {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .hero-verao {
+        padding: 55px 0 70px;
+    }
+
+    .bloco-editorial {
+        padding: 38px 25px 55px;
+
+        transform: none;
+    }
+
+    .bloco-editorial h1 {
+        font-size: 35px;
+    }
+
+    .texto-apresentacao {
+        font-size: 13px;
+    }
+
+    .grupo-botoes {
+        flex-direction: column;
+    }
+
+    .btn-verao {
+        width: 100%;
+    }
+
+    .selo-decorativo {
+        right: 12px;
+        bottom: 10px;
+    }
+
+    .mural-direito {
+        min-height: 420px;
+    }
+
+    .cartao-postal-mar {
+        max-width: 340px;
+    }
+
+    .interior-postal {
+        padding: 20px 15px;
+    }
+
+    .titulo-cursivo {
+        font-size: 27px;
+    }
+
+    .adesivo-sol {
+        width: 65px;
+        left: -10px;
+    }
+
+    .adesivo-concha {
+        width: 60px;
+        right: -8px;
+    }
+
+    .adesivo-hibisco {
+        width: 72px;
+        left: -15px;
+    }
+
+    .adesivo-estrela {
+        width: 58px;
+        right: -10px;
+    }
+
+    .adesivo-tartaruga {
+        width: 60px;
+        right: -15px;
+    }
+
+    .selo-mar {
+        width: 65px;
+        height: 75px;
+
+        right: 25px;
+        top: -35px;
+    }
+
+    .secao-projetos-verao {
+        padding: 55px 0 65px;
+    }
+
+    .cabecalho-secao {
+        padding: 25px 18px;
+        margin-bottom: 45px;
+    }
+
+    .cabecalho-secao h2 {
+        font-size: 29px;
+    }
+
+    .grade-projetos {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .card-1,
+    .card-2,
+    .card-3 {
+        transform: none;
+    }
+
+    .corpo-card p {
+        min-height: auto;
+    }
+
+    .secao-sobre-verao {
+        padding: 65px 0;
+    }
+
+    .bloco-sobre-texto {
+        padding: 30px 23px;
+    }
+
+    .bloco-sobre-texto h2 {
+        font-size: 29px;
+    }
+
+    .bloco-citacao-mar {
+        padding: 45px 25px 35px;
+    }
+
+    .bloco-citacao-mar .titulo-cursivo {
+        font-size: 30px;
+    }
+
+    .rodape-verao {
+        padding-top: 50px;
+    }
+
+    .rodape-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .rodape-apresentacao {
+        grid-column: auto;
+    }
+
+    .barra-final {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* ==========================================
+   15. ACESSIBILIDADE E MOVIMENTO
+========================================== */
+
+a:focus-visible {
+    outline: 3px solid var(--laranja-pessego);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}

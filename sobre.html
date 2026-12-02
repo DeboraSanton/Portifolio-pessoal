@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Mim — Débora Santon</title>
+    <!-- Linkando o CSS exclusivo da página Sobre -->
+    <link rel="stylesheet" href="css/sobre.css">
+</head>
+<body>
+
+    <div class="container-pagina">
+
+        <!-- Menu de navegação padronizado -->
+        <header class="navbar">
+            <div class="logo">Débora <span>Santon.</span></div>
+            <nav class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="sobre.html" class="ativo">Sobre</a>
+                <a href="projetos.html">Projetos</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+        </header>
+
+        <!-- Banner editorial da página Sobre -->
+        <section class="banner-sobre">
+            <span class="tag-botanica">Conheça-me</span>
+            <h1>Sobre <span>Mim.</span></h1>
+            <p>
+                Um pouco sobre minha trajetória, meus interesses, minhas experiências e os caminhos que quero explorar na área de tecnologia.
+            </p>
+        </section>
+
+        <!-- Seção principal em blocos -->
+        <section class="secao-sobre-conteudo">
+            <h2>Minha História e interesses</h2>
+            
+            <!-- Requisito da rubrica: CSS Columns aplicado a texto -->
+            <div class="texto-colunas">
+                <p>
+                  Atualmente, sou estudante do segundo semestre de Desenvolvimento de Sistemas no SENAI. Durante minha formação, tive contato com diferentes áreas da tecnologia e desenvolvi projetos que me proporcionaram novos aprendizados e experiências.
+                </p>
+                <p>
+                    Gosto de explorar a criatividade, principalmente na construção de projetos visuais, na organização de ideias e na criação de páginas web. Também tenho interesse em descobrir novas possibilidades e desenvolver habilidades que possam contribuir para meu futuro profissional.
+                </p>
+            </div>
+
+            <!-- Grade de bloquinhos (Bento Grid) -->
+            <div class="grade-sobre">
+                
+                <!-- Bloco 1: Rosa suave -->
+                <div class="bloco-info bloco-rosa">
+                    <div>
+                        <div class="icone-circulo">✦</div>
+                        <h3>Formação SENAI</h3>
+                        <p>Atualmente focada em aprender estruturação web moderna com HTML5, estilização avançada com CSS3, Flexbox e boas práticas de desenvolvimento.</p>
+                    </div>
+                </div>
+
+                <!-- Bloco 2: Creme -->
+                <div class="bloco-info bloco-creme">
+                    <div>
+                        <div class="icone-circulo">🍃</div>
+                        <h3>Hobbies e interesses</h3>
+                        <p>Gosto de unir a criatividade do design visual com a lógica estruturada da programação, criando páginas agradáveis, funcionais e totalmente responsivas.</p>
+                    </div>
+                </div>
+
+                <!-- Bloco 3: Verde sálvia -->
+                <div class="bloco-info bloco-verde">
+                    <div>
+                        <div class="icone-circulo">🎯</div>
+                        <h3>Objetivos 2026</h3>
+                        <p>Expandir meus conhecimentos em desenvolvimento front-end, participar em projetos colaborativos e construir uma carreira sólida na área de TI.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Faixa com Border Image e botão de impressão (Requisitos da rubrica) -->
+        <section class="faixa-destaque">
+            <p>Dedicada a aprender e transformar ideias em código todos os dias!</p>
+            <button class="btn-imprimir" onclick="window.print()">Salvar / Imprimir Página</button>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="rodape">
+            <p>© 2026 Débora Santon — Portfólio Pessoal</p>
+            <a href="projetos.html">Ver Meus Projetos</a>
+        </footer>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

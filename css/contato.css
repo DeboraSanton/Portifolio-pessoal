@@ -1,0 +1,370 @@
+/* Paleta de cores inspirada nas suas referências botânicas */
+:root {
+    --rosa-framboesa: #C14D63;
+    --rosa-suave: #F3C6CC;
+    --azul-acinzentado: #A0BBC4;
+    --verde-oliva: #4F6328;
+    --verde-salvia: #B5C48B;
+    --verde-claro: #D7E295;
+    --creme: #F2EDDF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'TextoLimpo', 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--creme);
+    color: var(--verde-oliva);
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+.container-pagina {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 20px clamp(16px, 3vw, 48px);
+}
+
+/* Menu de navegação */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: var(--creme);
+    padding: 18px 24px;
+    border-radius: 14px;
+    border: 1px solid var(--verde-oliva);
+}
+
+.logo {
+    font-family: 'TituloEditorial', Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--verde-oliva);
+}
+
+.logo span {
+    color: var(--rosa-framboesa);
+}
+
+.menu-links a {
+    text-decoration: none;
+    color: var(--verde-oliva);
+    margin-left: 18px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.menu-links a:hover,
+.menu-links a.ativo {
+    color: var(--rosa-framboesa);
+}
+
+/* Banner de contato com gradiente e estilo editorial */
+.banner-contato {
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, var(--rosa-suave), #ebd5d8);
+    padding: 45px 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    border: 1px solid var(--verde-oliva);
+}
+
+.tag-botanica {
+    display: inline-block;
+    background-color: var(--verde-oliva);
+    color: var(--creme);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.banner-contato h1 {
+    font-family: 'TituloEditorial', Georgia, serif;
+    font-size: 38px;
+    color: var(--verde-oliva);
+    margin-bottom: 12px;
+}
+
+.banner-contato h1 span {
+    color: var(--rosa-framboesa);
+    font-style: italic;
+}
+
+.banner-contato p {
+    color: rgb(60, 75, 28);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 16px;
+}
+
+/* Seção principal */
+.secao-canais {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 32px 26px;
+    border: 1px solid var(--verde-oliva);
+    margin-top: 25px;
+    border-radius: 18px;
+}
+
+.secao-canais h2 {
+    font-family: 'TituloEditorial', Georgia, serif;
+    color: var(--verde-oliva);
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+/* Colunas CSS (Requisito da rubrica) */
+.texto-colunas {
+    column-count: 2;
+    column-gap: 30px;
+    font-size: 15px;
+    color: #4a5c25;
+    margin-bottom: 26px;
+}
+
+/* Grid de bloquinhos coloridos igual às suas imagens de referência */
+.grade-contatos {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.bloco-contato {
+    flex: 1;
+    min-width: 260px;
+    padding: 28px 24px;
+    border-radius: 20px;
+    border: 1px solid var(--verde-oliva);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(79, 99, 40, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.bloco-contato:hover {
+    transform: translateY(-6px);
+}
+
+/* Cores individuais dos 3 bloquinhos (inspiradas na foto 2) */
+.bloco-rosa {
+    background-color: var(--rosa-suave);
+}
+
+.bloco-creme {
+    background-color: var(--creme);
+}
+
+.bloco-verde {
+    background-color: var(--verde-salvia);
+}
+
+/* Círculo com animação suave (@keyframes da rubrica) */
+.icone-circulo {
+    width: 42px;
+    height: 42px;
+    background-color: var(--verde-oliva);
+    color: var(--creme);
+    font-weight: bold;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    animation: flutuarSuave 3s infinite ease-in-out;
+}
+
+@keyframes flutuarSuave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.bloco-contato h3 {
+    font-family: 'TituloEditorial', Georgia, serif;
+    color: var(--verde-oliva);
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.bloco-contato p {
+    font-size: 14px;
+    color: #2f3d16;
+    margin-bottom: 22px;
+}
+
+/* Botões dentro dos bloquinhos com gradiente */
+.btn-contato {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--rosa-framboesa), #a33b50);
+    color: var(--creme);
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn-contato:hover {
+    background: var(--verde-oliva);
+    transform: scale(1.04);
+}
+
+/* Caixa com Border Image (Requisito da rubrica) */
+.faixa-rodape-contato {
+    width: 100%;
+    background-color: var(--verde-claro);
+    padding: 22px 24px;
+    margin-top: 25px;
+    border: 5px solid transparent;
+    border-image: linear-gradient(to right, var(--rosa-framboesa), var(--verde-oliva)) 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.faixa-rodape-contato p {
+    font-weight: 600;
+    color: var(--verde-oliva);
+    font-size: 15px;
+}
+
+.btn-imprimir {
+    background-color: var(--verde-oliva);
+    color: var(--creme);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-imprimir:hover {
+    background-color: var(--rosa-framboesa);
+    transform: scale(1.05);
+}
+
+/* Rodapé */
+.rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 18px 24px;
+    background-color: var(--verde-oliva);
+    color: var(--creme);
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+.rodape a {
+    color: var(--verde-claro);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.rodape a:hover {
+    text-decoration: underline;
+}
+
+/* Versão para impressão (Requisito da rubrica) */
+@media print {
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
+
+    .navbar,
+    .btn-contato,
+    .btn-imprimir,
+    .rodape {
+        display: none !important;
+    }
+
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .banner-contato,
+    .secao-canais,
+    .bloco-contato {
+        background-color: #ffffff !important;
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Celular e tablet */
+@media (max-width: 768px) {
+    .container-pagina {
+        padding: 12px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .menu-links a {
+        margin-left: 0;
+    }
+
+    .texto-colunas {
+        column-count: 1;
+    }
+
+    .grade-contatos {
+        flex-direction: column;
+    }
+
+    .bloco-contato {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .rodape {
+        flex-direction: column;
+        text-align: center;
+    }
+}
