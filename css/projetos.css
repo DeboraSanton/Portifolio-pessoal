@@ -73,7 +73,7 @@ body {
     color: var(--rosa-framboesa);
 }
 
-/* Banner de projetos com gradiente (Requisito: linear-gradient) */
+/* Banner de projetos com gradiente*/
 .banner-projetos {
     width: 100%;
     text-align: center;
@@ -133,7 +133,7 @@ body {
     margin-bottom: 14px;
 }
 
-/* Colunas CSS (Requisito da rubrica) */
+/* Colunas CSS */
 .texto-colunas {
     column-count: 2;
     column-gap: 30px;
@@ -142,7 +142,7 @@ body {
     margin-bottom: 26px;
 }
 
-/* Grade de bloquinhos coloridos (Bento Grid) */
+/* Grade de bloquinhos coloridos*/
 .grade-projetos {
     display: flex;
     justify-content: space-between;
@@ -223,7 +223,7 @@ body {
     transform: scale(1.04);
 }
 
-/* Faixa com Border Image (Requisito da rubrica) */
+/* Faixa com Border Image */
 .faixa-destaque {
     width: 100%;
     background-color: var(--verde-claro);
@@ -286,7 +286,7 @@ body {
     text-decoration: underline;
 }
 
-/* Versão para impressão (Requisito da rubrica) */
+/* Versão para impressão */
 @media print {
     @page {
         size: A4;

@@ -133,7 +133,7 @@ body {
     margin-bottom: 14px;
 }
 
-/* Colunas CSS (Requisito da rubrica) */
+/* Colunas CSS*/
 .texto-colunas {
     column-count: 2;
     column-gap: 30px;
@@ -217,7 +217,7 @@ body {
     color: #2f3d16;
 }
 
-/* Faixa com Border Image (Requisito da rubrica) */
+/* Faixa com Border Image */
 .faixa-destaque {
     width: 100%;
     background-color: var(--verde-claro);
@@ -280,7 +280,7 @@ body {
     text-decoration: underline;
 }
 
-/* Versão para impressão (Requisito da rubrica) */
+/* Versão para impressão*/
 @media print {
     @page {
         size: A4;
