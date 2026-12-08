@@ -1,40 +1,44 @@
 
-/* ==========================================
-   1. PALETA DE CORES E CONFIGURAÇÕES
-========================================== */
+/* ========================================
+   PALETA DE CORES
+======================================== */
 
 :root {
-    /* Cores principais */
-    --azul-celeste: #A9D8E8;
-    --azul-medio: #79B6CA;
-    --azul-marinho: #36576A;
+    --rosa-framboesa: #C14D63;
+    --rosa-suave: #F3C6CC;
 
-    /* Tons quentes */
-    --laranja-pessego: #E8A477;
-    --laranja-claro: #F3C5A5;
-    --amarelo-solar: #F5D978;
+    --verde-oliva: #4F6328;
+    --verde-salvia: #B5C48B;
+    --verde-claro: #D7E295;
 
-    /* Cores complementares */
-    --creme: #F6F0E4;
-    --branco: #FFFCF6;
-    --verde-oliva: #687B52;
-    --verde-claro: #DCE5B9;
-    --rosa-suave: #EFB7B4;
+    --creme: #F2EDDF;
+    --branco: #FFFDF8;
 
-    /* Tipografia */
-    --fonte-corpo: 'DM Sans', sans-serif;
-    --fonte-titulo: 'Playfair Display', serif;
-    --fonte-mao: 'Caveat', cursive;
-
-    /* Sombras */
-    --sombra-azul: 0 10px 25px rgba(54, 87, 106, 0.10);
-    --sombra-papel: 9px 10px 0 rgba(169, 216, 232, 0.35);
+    --texto: #45483A;
+    --texto-suave: #77786D;
 }
 
 
-/* ==========================================
-   2. RESET E ESTILOS GERAIS
-========================================== */
+/* ========================================
+   FONTES
+======================================== */
+
+@font-face {
+    font-family: 'TextoLimpo';
+    src: local('DM Sans');
+    font-weight: 400 700;
+}
+
+@font-face {
+    font-family: 'TituloEditorial';
+    src: local('Playfair Display');
+    font-weight: 500 700;
+}
+
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
 
 * {
     margin: 0;
@@ -47,1443 +51,1127 @@ html {
 }
 
 body {
-    font-family: var(--fonte-corpo);
     background-color: var(--creme);
-    color: var(--azul-marinho);
-    overflow-x: hidden;
+    color: var(--texto);
 
-    /* Textura delicada de papel */
-    background-image:
-        radial-gradient(
-            rgba(54, 87, 106, 0.055) 1px,
-            transparent 1px
-        );
-
-    background-size: 19px 19px;
+    font-family: 'TextoLimpo', 'DM Sans', sans-serif;
+    line-height: 1.7;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
-img {
-    max-width: 100%;
-    display: block;
+button {
+    font: inherit;
 }
 
-.container {
-    width: 90%;
-    max-width: 1160px;
+.container-pagina {
+    width: 100%;
+    max-width: 1240px;
+
     margin: 0 auto;
+    padding: 0 35px;
 }
 
 
-/* ==========================================
-   3. CABEÇALHO
-========================================== */
+/* ========================================
+   CABEÇALHO
+======================================== */
 
 .cabecalho {
-    background-color: var(--branco);
-    padding: 16px 0;
-
-    position: sticky;
-    top: 0;
-    z-index: 100;
-
-    border-bottom: 2px dashed var(--azul-celeste);
-
-    box-shadow:
-        0 5px 18px rgba(54, 87, 106, 0.06);
+    padding: 22px 35px 0;
 }
 
-.navegacao {
+.navbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    justify-content: space-between;
+
+    padding: 17px 28px;
+
+    background-color: var(--branco);
+
+    border: 1px solid var(--verde-oliva);
+    border-radius: 18px;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    font-family: var(--fonte-titulo);
-    font-size: 22px;
-    font-weight: 700;
-
-    color: var(--azul-marinho);
-}
-
-.logo-selo {
-    width: 42px;
-    height: 42px;
-
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--amarelo-solar);
     color: var(--verde-oliva);
 
+    font-family: 'TituloEditorial', 'Playfair Display', serif;
     font-size: 23px;
+    font-weight: 700;
+}
 
-    box-shadow:
-        0 4px 12px rgba(245, 217, 120, 0.35);
+.logo span {
+    color: var(--rosa-framboesa);
 }
 
 .menu-links {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 28px;
 }
 
 .menu-links a {
+    color: var(--texto);
     font-size: 14px;
-    font-weight: 600;
 
-    padding: 10px 18px;
-    border-radius: 30px;
-
-    transition: 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.menu-links a:hover,
-.menu-links a.ativo {
-    background-color: var(--azul-celeste);
-    color: var(--azul-marinho);
-
-    transform: translateY(-2px);
+.menu-links a:hover {
+    color: var(--rosa-framboesa);
+    transform: translateY(-3px);
 }
 
-
-/* ==========================================
-   4. ELEMENTOS DE SCRAPBOOK
-========================================== */
-
-.fita-adesiva {
-    position: absolute;
-
-    top: -13px;
-    left: 50%;
-
-    transform: translateX(-50%) rotate(-3deg);
-
-    width: 112px;
-    height: 27px;
-
-    z-index: 10;
-
-    box-shadow:
-        0 3px 7px rgba(54, 87, 106, 0.12);
-
-    clip-path: polygon(
-        0 8%, 6% 0, 12% 8%, 18% 0,
-        24% 8%, 30% 0, 36% 8%, 42% 0,
-        48% 8%, 54% 0, 60% 8%, 66% 0,
-        72% 8%, 78% 0, 84% 8%, 90% 0,
-        96% 8%, 100% 0,
-        100% 92%, 94% 100%, 88% 92%,
-        82% 100%, 76% 92%, 70% 100%,
-        64% 92%, 58% 100%, 52% 92%,
-        46% 100%, 40% 92%, 34% 100%,
-        28% 92%, 22% 100%, 16% 92%,
-        10% 100%, 4% 92%, 0 100%
-    );
-}
-
-.fita-azul-listrada {
-    background-color: var(--azul-celeste);
-
-    background-image:
-        repeating-linear-gradient(
-            90deg,
-            rgba(121, 182, 202, 0.65) 0px,
-            rgba(121, 182, 202, 0.65) 7px,
-            rgba(255, 252, 246, 0.8) 7px,
-            rgba(255, 252, 246, 0.8) 14px
-        );
-}
-
-.fita-sol {
-    background-color: var(--amarelo-solar);
-
-    background-image:
-        radial-gradient(
-            rgba(255, 252, 246, 0.9) 2px,
-            transparent 2.5px
-        );
-
-    background-size: 10px 10px;
-
-    transform: translateX(-50%) rotate(2deg);
-}
-
-.fita-rosa {
-    background-color: var(--rosa-suave);
-    opacity: 0.9;
-}
-
-.etiqueta-sol {
-    display: inline-block;
-
-    padding: 7px 14px;
-
-    background-color: var(--verde-claro);
-    color: var(--verde-oliva);
-
-    border: 1px dashed var(--verde-oliva);
-    border-radius: 30px;
-
-    font-size: 10px;
+.menu-links .link-ativo {
+    color: var(--rosa-framboesa);
     font-weight: 700;
-    letter-spacing: 1.3px;
-}
-
-.recorte-jornal {
-    display: table;
-
-    padding: 7px 12px;
-    margin-bottom: 18px;
-
-    background-color: #F0E2CD;
-    color: var(--verde-oliva);
-
-    border: 1px dashed #C5A98D;
-
-    font-family: var(--fonte-titulo);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.7px;
-
-    transform: rotate(-2deg);
-}
-
-.selo-decorativo {
-    position: absolute;
-
-    right: 24px;
-    bottom: 18px;
-
-    font-family: var(--fonte-titulo);
-    font-size: 11px;
-    font-weight: 700;
-
-    color: var(--laranja-pessego);
-
-    border: 1px dashed var(--laranja-pessego);
-    padding: 7px 9px;
-
-    transform: rotate(-8deg);
 }
 
 
-/* ==========================================
-   5. BOTÕES
-========================================== */
+/* ========================================
+   BANNER PRINCIPAL
+======================================== */
 
-.btn-verao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 14px 25px;
-
-    border-radius: 50px;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    transition: 0.3s ease;
-}
-
-.btn-laranja {
-    background-color: var(--laranja-pessego);
-    color: #593F32;
-
-    box-shadow:
-        0 6px 15px rgba(232, 164, 119, 0.25);
-}
-
-.btn-laranja:hover {
-    background-color: var(--laranja-claro);
-
-    transform: translateY(-4px);
-
-    box-shadow:
-        0 10px 20px rgba(232, 164, 119, 0.35);
-}
-
-.btn-azul {
-    background-color: var(--azul-marinho);
-    color: var(--branco);
-
-    box-shadow:
-        0 6px 15px rgba(54, 87, 106, 0.18);
-}
-
-.btn-azul:hover {
-    background-color: var(--azul-medio);
-    color: var(--azul-marinho);
-
-    transform: translateY(-4px);
-}
-
-
-/* ==========================================
-   6. APRESENTAÇÃO PRINCIPAL
-========================================== */
-
-.hero-verao {
-    padding: 85px 0 100px;
-}
-
-.hero-grid {
+.hero-banner {
     display: grid;
-
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.2fr 0.8fr;
 
     align-items: center;
-    gap: 65px;
-}
+    gap: 45px;
 
-.bloco-editorial {
-    position: relative;
+    max-width: 1240px;
+    min-height: 440px;
 
-    background-color: var(--branco);
-
-    padding: 48px 42px 55px;
-
-    border-radius: 28px;
-
-    border: 2px solid var(--azul-celeste);
-
-    box-shadow: var(--sombra-papel);
-
-    transform: rotate(-1deg);
-
-    transition: 0.35s ease;
-}
-
-.bloco-editorial:hover {
-    transform: rotate(0deg) translateY(-3px);
-}
-
-.bloco-editorial h1 {
-    font-family: var(--fonte-titulo);
-
-    font-size: clamp(34px, 4vw, 49px);
-
-    line-height: 1.2;
-
-    margin: 23px 0 20px;
-
-    color: var(--azul-marinho);
-}
-
-.bloco-editorial h1 span {
-    display: inline-block;
-
-    color: var(--laranja-pessego);
-
-    font-style: italic;
-}
-
-.texto-apresentacao {
-    font-size: 14px;
-    line-height: 1.9;
-
-    color: #607786;
-
-    margin-bottom: 27px;
-}
-
-.grupo-botoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-}
-
-.assinatura-mao {
-    margin-top: 27px;
-
-    font-family: var(--fonte-mao);
-    font-size: 25px;
-
-    color: var(--verde-oliva);
-}
-
-
-/* ==========================================
-   7. MURAL E CARTÃO POSTAL
-========================================== */
-
-.mural-direito {
-    position: relative;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    min-height: 480px;
-}
-
-.cartao-postal-mar {
-    position: relative;
-
-    width: 100%;
-    max-width: 390px;
-
-    padding: 17px;
-
-    background-color: var(--laranja-claro);
-
-    border: 3px solid var(--laranja-pessego);
-    border-radius: 25px;
-
-    box-shadow:
-        13px 14px 0 rgba(232, 164, 119, 0.23);
-
-    transform: rotate(2deg);
-
-    transition: 0.35s ease;
-}
-
-.cartao-postal-mar:hover {
-    transform: rotate(0deg) scale(1.02);
-}
-
-.interior-postal {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-
-    padding: 24px 21px;
-
-    background-color: var(--branco);
-
-    border: 1.5px dashed var(--azul-medio);
-    border-radius: 18px;
-}
-
-.topo-postal {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding-bottom: 13px;
-
-    border-bottom: 1px dashed var(--azul-celeste);
-}
-
-.titulo-cursivo {
-    font-family: var(--fonte-mao);
-    font-size: 32px;
-
-    color: var(--verde-oliva);
-}
-
-.selo-correio {
-    padding: 7px 10px;
-
-    border: 2px dotted var(--laranja-pessego);
-
-    color: var(--laranja-pessego);
-
-    font-family: var(--fonte-titulo);
-    font-size: 12px;
-    font-weight: 700;
-
-    transform: rotate(5deg);
-}
-
-
-/* Ilustração de paisagem dentro do postal */
-
-.foto-postal {
-    padding: 7px;
-
-    background-color: var(--creme);
-
-    border: 1px solid #E9DDCB;
-
-    transform: rotate(-1deg);
-}
-
-.paisagem-postal {
-    position: relative;
-
-    min-height: 115px;
+    margin: 35px auto;
+    padding: 55px 65px;
 
     overflow: hidden;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-
     background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255, 255, 255, 0.4),
+            transparent 25%
+        ),
         linear-gradient(
-            to bottom,
-            #B8DFEA 0%,
-            #D9EBE6 58%,
-            #E8C89E 59%,
-            #E8C89E 100%
+            120deg,
+            var(--rosa-suave),
+            var(--creme)
         );
+
+    border: 1px solid var(--verde-oliva);
+    border-radius: 22px;
 }
 
-.sol-ilustrado {
-    position: absolute;
-
-    top: 12px;
-    right: 32px;
-
-    color: var(--amarelo-solar);
-    font-size: 43px;
+.hero-conteudo {
+    max-width: 570px;
 }
 
-.onda-ilustrada {
-    position: absolute;
-
-    bottom: 23px;
-
-    color: var(--azul-medio);
-    font-size: 42px;
-
-    letter-spacing: 5px;
-}
-
-.frase-postal {
-    position: relative;
-    z-index: 2;
-
-    margin-bottom: 7px;
-
-    font-family: var(--fonte-mao);
-    font-size: 19px;
-
-    color: var(--azul-marinho);
-}
-
-.linha-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-
-    padding-bottom: 10px;
-
-    border-bottom: 1px solid rgba(54, 87, 106, 0.10);
-}
-
-.linha-info small {
-    font-size: 9px;
-    font-weight: 700;
-
-    letter-spacing: 1.4px;
-
-    color: var(--azul-medio);
-}
-
-.linha-info strong {
-    font-family: var(--fonte-titulo);
-    font-size: 15px;
-
-    color: var(--azul-marinho);
-}
-
-.rodape-postal {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.carimbo-postal {
+.etiqueta-hero {
     display: inline-block;
 
-    padding: 6px 11px;
+    padding: 7px 15px;
+    margin-bottom: 22px;
 
-    background-color: var(--verde-claro);
     color: var(--verde-oliva);
 
-    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.55);
 
-    font-size: 9px;
+    border: 1px solid var(--verde-oliva);
+    border-radius: 30px;
+
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
 }
 
-.assinatura-postal {
-    font-family: var(--fonte-mao);
-    font-size: 18px;
-    color: var(--laranja-pessego);
+.texto-introducao {
+    color: var(--rosa-framboesa);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.hero-banner h1 {
+    color: var(--verde-oliva);
+
+    font-family: 'TituloEditorial', 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 53px);
+
+    font-weight: 600;
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.hero-banner h1 span {
+    color: var(--rosa-framboesa);
+}
+
+.descricao-hero {
+    max-width: 520px;
+
+    color: var(--texto);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin-bottom: 28px;
 }
 
 
-/* ==========================================
-   8. ADESIVOS PNG
-========================================== */
+/* ========================================
+   BOTÃO DO BANNER
+======================================== */
 
-.adesivo {
+.botoes-hero {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.botao-principal {
+    display: inline-block;
+
+    padding: 13px 23px;
+
+    color: var(--branco);
+
+    background: linear-gradient(
+        135deg,
+        var(--rosa-framboesa),
+        #A93E56
+    );
+
+    border: 1px solid var(--rosa-framboesa);
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.botao-principal:hover {
+    background: linear-gradient(
+        135deg,
+        var(--verde-oliva),
+        #687E3D
+    );
+
+    border-color: var(--verde-oliva);
+
+    transform: translateY(-3px) scale(1.02);
+}
+
+
+/* ========================================
+   FLOR DECORATIVA
+======================================== */
+
+.decoracao-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 290px;
+
+    background-color: rgba(181, 196, 139, 0.35);
+
+    border: 1px solid rgba(79, 99, 40, 0.45);
+    border-radius: 20px;
+}
+
+.decoracao-hero::before {
+    content: "";
+
     position: absolute;
 
-    z-index: 20;
+    width: 205px;
+    height: 205px;
 
-    height: auto;
+    border: 1px solid rgba(79, 99, 40, 0.35);
+    border-radius: 50%;
+}
 
-    pointer-events: none;
+.flor {
+    position: relative;
+    z-index: 1;
 
-    filter:
-        drop-shadow(0 5px 7px rgba(54, 87, 106, 0.16));
+    width: 180px;
+    height: 180px;
 
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+.flor span {
+    position: absolute;
+
+    width: 48px;
+    height: 70px;
+
+    top: 20px;
+    left: 66px;
+
+    background-color: var(--rosa-framboesa);
+
+    border: 2px solid var(--verde-oliva);
+    border-radius: 50% 50% 45% 45%;
+
+    transform-origin: 50% 70px;
+}
+
+.flor span:nth-child(1) {
+    transform: rotate(0deg);
+}
+
+.flor span:nth-child(2) {
+    transform: rotate(72deg);
+}
+
+.flor span:nth-child(3) {
+    transform: rotate(144deg);
+}
+
+.flor span:nth-child(4) {
+    transform: rotate(216deg);
+}
+
+.flor span:nth-child(5) {
+    transform: rotate(288deg);
+}
+
+.flor .miolo {
+    position: absolute;
+
+    width: 42px;
+    height: 42px;
+
+    top: 69px;
+    left: 69px;
+
+    background-color: var(--verde-claro);
+
+    border: 2px solid var(--verde-oliva);
+    border-radius: 50%;
+
+    z-index: 2;
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
+
+.titulo-secao {
+    margin-bottom: 35px;
+}
+
+.numero-secao {
+    display: block;
+
+    color: var(--rosa-framboesa);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
+}
+
+.titulo-secao h2 {
+    color: var(--verde-oliva);
+
+    font-family: 'TituloEditorial', 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 42px);
+
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.titulo-secao h2 span {
+    color: var(--rosa-framboesa);
+}
+
+.titulo-centralizado {
+    max-width: 700px;
+
+    margin: 0 auto 45px;
+
+    text-align: center;
+}
+
+.titulo-centralizado p {
+    color: var(--texto-suave);
+
+    font-size: 15px;
+    margin-top: 14px;
+}
+
+
+/* ========================================
+   APRESENTAÇÃO
+======================================== */
+
+.secao-apresentacao {
+    padding-top: 70px;
+    padding-bottom: 85px;
+}
+
+.cartao-apresentacao {
+    padding: 40px 45px;
+
+    background-color: var(--branco);
+
+    border: 1px solid var(--verde-oliva);
+    border-radius: 20px;
+
+    box-shadow: 0 5px 15px rgba(79, 99, 40, 0.06);
+}
+
+.cartao-apresentacao .titulo-secao {
+    margin-bottom: 25px;
+}
+
+.texto-apresentacao {
+    column-count: 2;
+    column-gap: 50px;
+
+    color: var(--texto);
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+.texto-apresentacao p {
+    margin-bottom: 15px;
+    break-inside: avoid;
+}
+
+.link-leia-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--rosa-framboesa);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: color 0.3s ease;
+}
+
+.link-leia-mais span {
     transition: transform 0.3s ease;
 }
 
-.adesivo-sol {
-    top: 5px;
-    left: -15px;
-
-    width: 85px;
-
-    transform: rotate(-12deg);
+.link-leia-mais:hover {
+    color: var(--verde-oliva);
 }
 
-.adesivo-concha {
-    top: 5px;
-    right: -15px;
+.link-leia-mais:hover span {
+    transform: translate(4px, -4px);
+}
 
-    width: 75px;
+
+/* ========================================
+   APRENDIZADOS
+======================================== */
+
+.secao-metodo {
+    padding: 80px 0;
+
+    background:
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(215, 226, 149, 0.4),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #E8EED9,
+            var(--verde-salvia)
+        );
+
+    border-top: 1px solid var(--verde-oliva);
+    border-bottom: 1px solid var(--verde-oliva);
+}
+
+.grade-aprendizados {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 20px;
+}
+
+.card-aprendizado {
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    min-width: 0;
+    min-height: 260px;
+    height: 100%;
+
+    padding: 28px 23px;
+
+    background-color: var(--branco);
+
+    border: 1px solid var(--verde-oliva);
+    border-radius: 18px;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    overflow: hidden;
+}
+
+.card-aprendizado:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 10px 22px rgba(79, 99, 40, 0.14);
+}
+
+.numero-card {
+    position: absolute;
+
+    top: 15px;
+    right: 18px;
+
+    color: rgba(79, 99, 40, 0.4);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.icone-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    margin-bottom: 22px;
+
+    color: var(--branco);
+
+    background-color: var(--verde-oliva);
+
+    border-radius: 50%;
+
+    font-family: 'TituloEditorial', 'Playfair Display', serif;
+    font-size: 16px;
+}
+
+.card-aprendizado h3 {
+    color: var(--verde-oliva);
+
+    font-family: 'TituloEditorial', 'Playfair Display', serif;
+    font-size: 21px;
+
+    margin-bottom: 12px;
+}
+
+.card-aprendizado p {
+    flex-grow: 1;
+
+    color: var(--texto-suave);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.chamada-aprendizados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 32px;
+    padding: 22px 25px;
+
+    background-color: rgba(255, 255, 255, 0.55);
+
+    border: 1px solid var(--verde-oliva);
+    border-radius: 15px;
+}
+
+.chamada-aprendizados p {
+    color: var(--verde-oliva);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   INTERESSES
+======================================== */
+
+.secao-especialidades {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.subtitulo-especialidades {
+    max-width: 650px;
+
+    margin-top: 15px;
+
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+.grade-interesses {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 20px;
+}
+
+.card-interesse {
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    min-width: 0;
+    min-height: 260px;
+    height: 100%;
+
+    padding: 30px;
+
+    border: 1px solid var(--verde-oliva);
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-interesse:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 10px 22px rgba(79, 99, 40, 0.13);
+}
+
+.interesse-rosa {
+    background: linear-gradient(
+        145deg,
+        var(--rosa-suave),
+        #F8E1E2
+    );
+}
+
+.interesse-creme {
+    background: linear-gradient(
+        145deg,
+        var(--creme),
+        #E9E1CD
+    );
+}
+
+.interesse-verde {
+    background: linear-gradient(
+        145deg,
+        var(--verde-salvia),
+        var(--verde-claro)
+    );
+}
+
+.etiqueta-card {
+    color: var(--verde-oliva);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    margin-bottom: 28px;
+}
+
+.card-interesse h3 {
+    color: var(--verde-oliva);
+
+    font-family: 'TituloEditorial', 'Playfair Display', serif;
+    font-size: 23px;
+
+    margin-bottom: 12px;
+}
+
+.card-interesse p {
+    flex-grow: 1;
+
+    max-width: 310px;
+
+    color: var(--texto);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.detalhe-card {
+    position: absolute;
+
+    right: 18px;
+    bottom: 5px;
+
+    color: rgba(79, 99, 40, 0.25);
+
+    font-size: 55px;
 
     transform: rotate(15deg);
 }
 
-.adesivo-hibisco {
-    bottom: 8px;
-    left: -30px;
 
-    width: 95px;
 
-    transform: rotate(-15deg);
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.rodape {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+
+    padding: 50px 0 25px;
+
+    color: var(--creme);
+
+    background: linear-gradient(
+        135deg,
+        var(--verde-oliva),
+        #35451D
+    );
 }
 
-.adesivo-estrela {
-    bottom: 5px;
-    right: -15px;
-
-    width: 72px;
-
-    transform: rotate(12deg);
-}
-
-.adesivo-tartaruga {
-    bottom: 43%;
-    right: -45px;
-
-    width: 78px;
-
-    transform: rotate(12deg);
-}
-
-
-/* SELO DECORATIVO */
-
-.selo-mar {
-    position: absolute;
-
-    top: -45px;
-    right: 55px;
-
-    width: 78px;
-    height: 88px;
-
+.rodape-conteudo {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    gap: 3px;
-
-    background-color: var(--rosa-suave);
-
-    border: 3px dotted var(--branco);
-
-    outline: 1px dashed var(--rosa-suave);
-
-    color: var(--azul-marinho);
-
-    transform: rotate(9deg);
-
-    box-shadow: var(--sombra-azul);
-}
-
-.selo-mar span {
-    font-size: 8px;
-    letter-spacing: 1px;
-}
-
-.selo-mar strong {
-    font-family: var(--fonte-titulo);
-    font-size: 24px;
-}
-
-.selo-mar small {
-    font-size: 6px;
-    letter-spacing: 1px;
-}
-
-
-/* ==========================================
-   9. ONDAS DIVISÓRIAS
-========================================== */
-
-.onda-topo {
-    height: 30px;
-
-    background-color: var(--azul-celeste);
-
-    clip-path: polygon(
-        0 50%, 10% 20%, 20% 55%,
-        30% 20%, 40% 55%, 50% 20%,
-        60% 55%, 70% 20%, 80% 55%,
-        90% 20%, 100% 50%,
-        100% 100%, 0 100%
-    );
-}
-
-.onda-base {
-    height: 30px;
-
-    background-color: var(--azul-celeste);
-
-    clip-path: polygon(
-        0 0, 100% 0,
-        100% 50%, 90% 80%,
-        80% 45%, 70% 80%,
-        60% 45%, 50% 80%,
-        40% 45%, 30% 80%,
-        20% 45%, 10% 80%,
-        0 50%
-    );
-}
-
-
-/* ==========================================
-   10. SEÇÃO DE PROJETOS
-========================================== */
-
-.secao-projetos-verao {
-    padding: 75px 0 85px;
-
-    background-color: var(--azul-celeste);
-}
-
-.cabecalho-secao {
-    position: relative;
-
-    max-width: 650px;
-
-    margin: 0 auto 60px;
-
-    padding: 32px;
-
-    text-align: center;
-
-    background-color: var(--branco);
-
-    border: 2px dashed var(--azul-medio);
-    border-radius: 27px;
-
-    box-shadow:
-        9px 10px 0 rgba(54, 87, 106, 0.09);
-}
-
-.cabecalho-secao h2 {
-    margin: 13px 0 10px;
-
-    font-family: var(--fonte-titulo);
-    font-size: 36px;
-
-    color: var(--azul-marinho);
-}
-
-.cabecalho-secao p {
-    font-size: 14px;
-    line-height: 1.7;
-
-    color: #607786;
-}
-
-.detalhe-cursivo {
-    display: block;
-
-    margin-top: 13px;
-
-    font-family: var(--fonte-mao);
-    font-size: 22px;
-
-    color: var(--laranja-pessego);
-}
-
-
-/* GRADE DOS CARDS */
-
-.grade-projetos {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 35px;
-}
-
-.card-verao {
-    position: relative;
-
-    overflow: visible;
-
-    background-color: var(--branco);
-
-    border: 2px solid var(--branco);
-    border-radius: 25px;
-
-    box-shadow:
-        9px 11px 0 rgba(54, 87, 106, 0.12);
-
-    transition: 0.35s ease;
-}
-
-.card-1 {
-    transform: rotate(-1.5deg);
-}
-
-.card-2 {
-    transform: rotate(1.2deg);
-}
-
-.card-3 {
-    transform: rotate(-1deg);
-}
-
-.card-verao:hover {
-    transform: translateY(-9px) rotate(0deg);
-
-    box-shadow:
-        12px 16px 0 rgba(232, 164, 119, 0.28);
-}
-
-
-/* PARTE COLORIDA DOS CARDS */
-
-.topo-card {
-    position: relative;
-
-    height: 160px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 23px 23px 0 0;
-}
-
-.fundo-mistral {
-    background-color: #CDE8EB;
-}
-
-.fundo-zephir {
-    background-color: #F3D8B9;
-}
-
-.fundo-solara {
-    background-color: #E3E8C9;
-}
-
-.icone-card {
-    font-size: 54px;
-
-    transition: 0.3s ease;
-}
-
-.card-verao:hover .icone-card {
-    transform: scale(1.15) rotate(8deg);
-}
-
-.numero-selo {
-    position: absolute;
-
-    bottom: 12px;
-    right: 14px;
-
-    width: 38px;
-    height: 38px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: var(--branco);
-
-    border: 2px dashed var(--laranja-pessego);
-    border-radius: 50%;
-
-    font-family: var(--fonte-titulo);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.texto-decorativo {
-    position: absolute;
-
-    top: 12px;
-    left: 15px;
-
-    font-family: var(--fonte-mao);
-    font-size: 19px;
-
-    color: var(--azul-marinho);
-
-    transform: rotate(-8deg);
-}
-
-
-/* TEXTO DOS CARDS */
-
-.corpo-card {
-    padding: 25px;
-}
-
-.tag-card {
-    display: inline-block;
-
-    padding: 5px 11px;
-
-    background-color: var(--creme);
-    color: var(--verde-oliva);
-
-    border-radius: 15px;
-
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.corpo-card h3 {
-    margin: 14px 0 10px;
-
-    font-family: var(--fonte-titulo);
-    font-size: 22px;
-
-    color: var(--azul-marinho);
-}
-
-.corpo-card p {
-    min-height: 95px;
-
-    margin-bottom: 20px;
-
-    font-size: 13px;
-    line-height: 1.8;
-
-    color: #607786;
-}
-
-.link-card {
-    display: inline-block;
-
-    padding: 9px 16px;
-
-    background-color: var(--verde-claro);
-    color: var(--verde-oliva);
-
-    border-radius: 20px;
-
-    font-size: 12px;
-    font-weight: 700;
-
-    transition: 0.3s ease;
-}
-
-.link-card:hover {
-    background-color: var(--laranja-pessego);
-    color: #593F32;
-
-    transform: translateX(4px);
-}
-
-.centro-botao {
-    text-align: center;
-    margin-top: 55px;
-}
-
-
-/* ==========================================
-   11. SEÇÃO SOBRE MIM
-========================================== */
-
-.secao-sobre-verao {
-    padding: 95px 0;
-}
-
-.sobre-grid {
-    display: grid;
-
-    grid-template-columns: 1.1fr 0.9fr;
-
-    align-items: center;
-
-    gap: 55px;
-}
-
-.bloco-sobre-texto {
-    padding: 40px;
-
-    background-color: var(--branco);
-
-    border: 2px solid var(--amarelo-solar);
-    border-radius: 28px;
-
-    box-shadow:
-        10px 11px 0 rgba(245, 217, 120, 0.22);
-}
-
-.bloco-sobre-texto h2 {
-    margin: 18px 0;
-
-    font-family: var(--fonte-titulo);
-    font-size: 34px;
-    line-height: 1.25;
-
-    color: var(--azul-marinho);
-}
-
-.bloco-sobre-texto p {
-    font-size: 14px;
-    line-height: 1.9;
-
-    color: #607786;
-}
-
-.botao-sobre {
-    margin-top: 25px;
-}
-
-
-/* CARTÃO DE CITAÇÃO */
-
-.bloco-citacao-mar {
-    position: relative;
-
-    padding: 50px 35px 35px;
-
-    background-color: var(--verde-claro);
-
-    border: 2px dashed var(--verde-oliva);
-    border-radius: 28px;
-
-    text-align: center;
-
-    box-shadow:
-        10px 12px 0 rgba(104, 123, 82, 0.13);
-
-    transform: rotate(2deg);
-
-    transition: 0.3s ease;
-}
-
-.bloco-citacao-mar:hover {
-    transform: rotate(0deg);
-}
-
-.aspas {
-    display: block;
-
-    font-family: var(--fonte-titulo);
-    font-size: 75px;
-    line-height: 0.8;
-
-    color: var(--laranja-pessego);
-}
-
-.bloco-citacao-mar .titulo-cursivo {
-    display: block;
-
-    font-size: 35px;
-    line-height: 1.1;
-}
-
-.bloco-citacao-mar p {
-    margin: 18px 0 22px;
-
-    font-size: 14px;
-    line-height: 1.8;
-
-    color: var(--azul-marinho);
-}
-
-.estrelinha-citacao {
-    position: absolute;
-
-    right: 20px;
-    bottom: 15px;
-
-    font-size: 25px;
-
-    color: var(--laranja-pessego);
-}
-
-
-/* ==========================================
-   12. RODAPÉ
-========================================== */
-
-.rodape-verao {
-    padding-top: 65px;
-
-    background-color: var(--azul-marinho);
-    color: var(--branco);
-
-    border-top: 4px dashed var(--amarelo-solar);
-
-    border-radius: 35px 35px 0 0;
-}
-
-.rodape-grid {
-    display: grid;
-
-    grid-template-columns: 1.5fr 1fr 1fr;
-
-    gap: 45px;
-
-    padding-bottom: 45px;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 35px;
 }
 
 .logo-rodape {
-    color: var(--branco);
+    color: var(--creme);
+
+    font-family: 'TituloEditorial', 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
 }
 
-.logo-rodape .logo-selo {
-    background-color: var(--amarelo-solar);
-    color: var(--azul-marinho);
+.logo-rodape span {
+    color: var(--rosa-suave);
 }
 
-.desc-rodape {
-    max-width: 310px;
-
-    margin-top: 17px;
+.rodape-apresentacao p {
+    color: rgba(242, 237, 223, 0.8);
 
     font-size: 13px;
-    line-height: 1.9;
-
-    opacity: 0.85;
+    margin-top: 5px;
 }
 
-.frase-rodape {
-    display: inline-block;
-
-    margin-top: 15px;
-
-    font-family: var(--fonte-mao);
-    font-size: 23px;
-
-    color: var(--amarelo-solar);
-}
-
-.coluna-rodape {
+.rodape-links {
     display: flex;
-    flex-direction: column;
-
-    gap: 11px;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
-.coluna-rodape h3 {
-    margin-bottom: 8px;
-
-    font-family: var(--fonte-titulo);
-    font-size: 20px;
-
-    color: var(--amarelo-solar);
-}
-
-.coluna-rodape a,
-.coluna-rodape p {
+.rodape-links a {
+    color: var(--creme);
     font-size: 13px;
-    line-height: 1.7;
 
-    opacity: 0.88;
-
-    transition: 0.3s ease;
+    transition: color 0.3s ease;
 }
 
-.coluna-rodape a:hover {
-    color: var(--amarelo-solar);
-    transform: translateX(5px);
+.rodape-links a:hover {
+    color: var(--rosa-suave);
 }
 
-.barra-final {
+.rodape-final {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
+    flex-wrap: wrap;
 
-    padding: 22px 5%;
+    gap: 10px;
 
-    border-top: 1px dashed rgba(255, 252, 246, 0.25);
+    padding-top: 20px;
 
+    border-top: 1px solid rgba(242, 237, 223, 0.3);
+
+    color: rgba(242, 237, 223, 0.75);
     font-size: 11px;
-    opacity: 0.8;
 }
 
 
-/* ==========================================
-   13. RESPONSIVIDADE - TABLETS
-========================================== */
 
-@media (max-width: 950px) {
+/* ========================================
+   BOTÃO FLUTUANTE DE IMPRESSÃO
+======================================== */
 
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 65px;
-    }
+.botao-imprimir {
+    position: fixed;
 
-    .bloco-editorial {
-        max-width: 700px;
-        margin: 0 auto;
-    }
+    right: 20px;
+    bottom: 20px;
 
-    .mural-direito {
-        max-width: 550px;
-        width: 100%;
-        margin: 0 auto;
-    }
+    padding: 12px 18px;
 
-    .grade-projetos {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    color: var(--branco);
 
-    .sobre-grid {
-        grid-template-columns: 1fr;
-    }
+    background-color: var(--rosa-framboesa);
 
-    .bloco-sobre-texto,
-    .bloco-citacao-mar {
-        max-width: 700px;
-        width: 100%;
-        margin: 0 auto;
-    }
+    border: 1px solid var(--verde-oliva);
+    border-radius: 12px;
 
-    .rodape-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+    cursor: pointer;
 
-    .rodape-apresentacao {
-        grid-column: 1 / -1;
-    }
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 
+    transition: all 0.3s ease;
+
+    z-index: 10;
+}
+
+.botao-imprimir:hover {
+    background-color: var(--verde-oliva);
+    transform: translateY(-4px);
 }
 
 
-/* ==========================================
-   14. RESPONSIVIDADE - CELULARES
-========================================== */
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 1000px) {
+
+    .hero-banner {
+        padding: 45px;
+        gap: 25px;
+    }
+
+    .grade-aprendizados {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-interesses {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .container-pagina {
+        padding: 0 20px;
+    }
 
     .cabecalho {
-        padding: 14px 0;
+        padding: 15px 15px 0;
     }
 
-    .navegacao {
+    .navbar {
         flex-direction: column;
         gap: 15px;
-    }
 
-    .logo {
-        font-size: 20px;
+        padding: 18px;
     }
 
     .menu-links {
-        width: 100%;
-
         justify-content: center;
         flex-wrap: wrap;
-
-        gap: 5px;
+        gap: 15px;
     }
 
     .menu-links a {
-        padding: 8px 11px;
         font-size: 12px;
     }
 
-    .hero-verao {
-        padding: 55px 0 70px;
+    .hero-banner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+
+        padding: 35px 22px;
+        margin: 20px 15px;
+
+        text-align: center;
     }
 
-    .bloco-editorial {
-        padding: 38px 25px 55px;
-
-        transform: none;
+    .hero-conteudo {
+        margin: 0 auto;
     }
 
-    .bloco-editorial h1 {
-        font-size: 35px;
+    .hero-banner h1 {
+        font-size: 36px;
+    }
+
+    .descricao-hero {
+        font-size: 14px;
+    }
+
+    .botoes-hero {
+        justify-content: center;
+    }
+
+    .decoracao-hero {
+        min-height: 230px;
+        max-width: 100%;
+    }
+
+    .decoracao-hero::before {
+        width: 175px;
+        height: 175px;
+    }
+
+    .secao-apresentacao {
+        padding-top: 55px;
+        padding-bottom: 60px;
+    }
+
+    .cartao-apresentacao {
+        padding: 28px 22px;
     }
 
     .texto-apresentacao {
-        font-size: 13px;
+        column-count: 1;
     }
 
-    .grupo-botoes {
+    .secao-metodo {
+        padding: 60px 0;
+    }
+
+    .grade-aprendizados,
+    .grade-interesses {
+        grid-template-columns: 1fr;
+    }
+
+    .card-aprendizado,
+    .card-interesse {
+        min-height: 230px;
+    }
+
+    .chamada-aprendizados {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .secao-especialidades {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .faixa-disponibilidade {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 25px;
+    }
+
+    .rodape-links {
+        gap: 15px;
+    }
+
+    .rodape-final {
         flex-direction: column;
     }
 
-    .btn-verao {
-        width: 100%;
-    }
-
-    .selo-decorativo {
+    .botao-imprimir {
         right: 12px;
-        bottom: 10px;
+        bottom: 12px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .hero-banner h1 {
+        font-size: 32px;
     }
 
-    .mural-direito {
-        min-height: 420px;
-    }
-
-    .cartao-postal-mar {
-        max-width: 340px;
-    }
-
-    .interior-postal {
-        padding: 20px 15px;
-    }
-
-    .titulo-cursivo {
-        font-size: 27px;
-    }
-
-    .adesivo-sol {
-        width: 65px;
-        left: -10px;
-    }
-
-    .adesivo-concha {
-        width: 60px;
-        right: -8px;
-    }
-
-    .adesivo-hibisco {
-        width: 72px;
-        left: -15px;
-    }
-
-    .adesivo-estrela {
-        width: 58px;
-        right: -10px;
-    }
-
-    .adesivo-tartaruga {
-        width: 60px;
-        right: -15px;
-    }
-
-    .selo-mar {
-        width: 65px;
-        height: 75px;
-
-        right: 25px;
-        top: -35px;
-    }
-
-    .secao-projetos-verao {
-        padding: 55px 0 65px;
-    }
-
-    .cabecalho-secao {
-        padding: 25px 18px;
-        margin-bottom: 45px;
-    }
-
-    .cabecalho-secao h2 {
+    .titulo-secao h2 {
         font-size: 29px;
     }
 
-    .grade-projetos {
-        grid-template-columns: 1fr;
-        gap: 35px;
+    .secao-apresentacao .titulo-secao h2 {
+        font-size: 29px;
+    }
+}
+
+
+/* ========================================
+   IMPRESSÃO
+======================================== */
+
+@page {
+    size: A4;
+    margin: 1.5cm;
+}
+
+@media print {
+
+    body {
+        background: white;
+        color: #222222;
+        font-size: 11pt;
     }
 
-    .card-1,
-    .card-2,
-    .card-3 {
-        transform: none;
+    .cabecalho,
+    .botao-imprimir,
+    .botoes-hero,
+    .botao-faixa {
+        display: none !important;
     }
 
-    .corpo-card p {
+    .hero-banner,
+    .secao-metodo,
+    .secao-especialidades,
+    .rodape {
+        background: white !important;
+        color: black !important;
+    }
+
+    .hero-banner {
         min-height: auto;
+        padding: 25px;
+        border: 1px solid #777777;
     }
 
-    .secao-sobre-verao {
-        padding: 65px 0;
+    .hero-banner h1,
+    .titulo-secao h2,
+    .card-aprendizado h3,
+    .card-interesse h3 {
+        color: #333333;
     }
 
-    .bloco-sobre-texto {
-        padding: 30px 23px;
+    .decoracao-hero {
+        display: none;
     }
 
-    .bloco-sobre-texto h2 {
-        font-size: 29px;
+    .cartao-apresentacao,
+    .card-aprendizado,
+    .card-interesse,
+    .faixa-disponibilidade {
+        break-inside: avoid;
+        box-shadow: none;
     }
 
-    .bloco-citacao-mar {
-        padding: 45px 25px 35px;
+    .secao-metodo,
+    .secao-especialidades {
+        padding: 25px 0;
     }
 
-    .bloco-citacao-mar .titulo-cursivo {
-        font-size: 30px;
+    .rodape {
+        border-top: 1px solid #777777;
     }
 
-    .rodape-verao {
-        padding-top: 50px;
+    .rodape *,
+    .rodape a {
+        color: #333333 !important;
     }
 
-    .rodape-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
+    * {
+        animation: none !important;
+        transition: none !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+
+/* ========================================
+   FOTO COM MOLDURA
+======================================== */
+
+.hero-retrato {
+    width: 350px;
+    flex-shrink: 0;
+    text-align: center;
+    position: relative;
+}
+
+.moldura-foto {
+    width: 100%;
+    height: 440px;
+    padding: 12px;
+    background-color: var(--creme);
+    border: 1px solid var(--rosa-framboesa);
+    outline: 1px solid var(--rosa-framboesa);
+    outline-offset: 5px;
+    overflow: hidden;
+    border-radius: 180px 180px 8px 8px;
+}
+
+.moldura-foto img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 170px 170px 4px 4px;
+}
+
+.legenda-foto {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--verde-oliva);
+}
+
+
+/* ========================================
+   RESPONSIVIDADE DA FOTO
+======================================== */
+
+@media (max-width: 768px) {
+
+    .hero-retrato {
+        width: min(280px, 85%);
+        margin: 20px auto;
     }
 
-    .rodape-apresentacao {
-        grid-column: auto;
-    }
-
-    .barra-final {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        line-height: 1.7;
+    .moldura-foto {
+        height: 360px;
     }
 
 }
 
+@media (max-width: 480px) {
 
-/* ==========================================
-   15. ACESSIBILIDADE E MOVIMENTO
-========================================== */
+    .hero-retrato {
+        width: 230px;
+    }
 
-a:focus-visible {
-    outline: 3px solid var(--laranja-pessego);
-    outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+    .moldura-foto {
+        height: 310px;
     }
 
 }
