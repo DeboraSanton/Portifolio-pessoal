@@ -329,9 +329,9 @@ body {
 }
 
 /* Celular e tablet */
-@media (max-width: 768px) {
-    .container-pagina {
-        padding: 12px;
+@media (max-width: 600px) {
+    .grade-contatos {
+        flex-direction: colum;
     }
 
     .navbar {
